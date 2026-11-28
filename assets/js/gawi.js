@@ -391,10 +391,11 @@
       if (!svg) return;
       const sel = { siger: '.acc-siger', tapis: '.acc-tapis', tangan: '.sai-hand' }[key];
       const g = key === 'tangan' ? svg.querySelector('g.sai-hand') : svg.querySelector(sel);
+      const origins = { siger: '502px 175px', tapis: '515px 675px', tangan: '715px 435px' };
       if (g) {
         g.classList.toggle('is-hidden', !on);
         if (on && !RJ.preferredReduced()) {
-          g.animate([{ transform: 'scale(0.92)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out', transformOrigin: 'center' });
+          g.animate([{ transform: 'scale(0.92)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out', transformOrigin: origins[key] || 'center' });
         }
       }
     };

@@ -13,12 +13,13 @@
 .gawi-stat { border: 1px solid rgba(245,239,226,.16); border-radius: 12px; padding: 12px 16px; min-width: 96px; background: rgba(245,239,226,.04); }
 .gawi-stat b { display: block; font-family: var(--font-display); font-size: 1.55rem; color: var(--gold-2); line-height: 1; }
 .gawi-stat span { display: block; font-size: .52rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,239,226,.42); margin-top: 6px; }
-.gawi-hero__mascot { position: relative; display: flex; justify-content: center; }
-.gawi-hero__mascot .sai-svg { width: min(380px, 82%); }
-.gawi-hero__mascot::before { content: ''; position: absolute; inset: 8%; border: 1px solid rgba(217,169,79,.25); border-radius: 50%; }
-.gawi-hero__mascot::after { content: ''; position: absolute; inset: 22%; border: 1px dashed rgba(217,169,79,.18); border-radius: 50%; animation: spin 70s linear infinite; }
-.gawi-hero__bubble { position: absolute; top: 12%; right: -2%; z-index: 3; background: #fbf2df; color: #3a271e; padding: 11px 14px; border-radius: 12px 12px 12px 3px; font-size: .66rem; font-weight: 600; line-height: 1.45; max-width: 175px; box-shadow: 0 14px 28px -16px rgba(0,0,0,.5); transform: rotate(2deg); }
-.gawi-hero__bubble small { display: block; font-size: .5rem; letter-spacing: .12em; text-transform: uppercase; color: #97723c; margin-top: 4px; }
+.gawi-hero__mascot { position: relative; display: flex; align-items: center; justify-content: center; padding: 12px 0; }
+.gawi-hero__mascot .sai-svg { position: relative; z-index: 2; width: min(390px, 86%); height: auto; filter: drop-shadow(0 28px 36px rgba(0,0,0,.38)); animation: mascotFloat 7s ease-in-out infinite; }
+.gawi-hero__mascot::before { content: ''; position: absolute; inset: 0; margin: auto; width: min(410px, 92%); aspect-ratio: 1; border: 1px solid rgba(217,169,79,.26); border-radius: 50%; background: radial-gradient(circle, rgba(217,169,79,.12), transparent 68%); pointer-events: none; }
+.gawi-hero__mascot::after { content: ''; position: absolute; inset: 0; margin: auto; width: min(315px, 70%); aspect-ratio: 1; border: 1px dashed rgba(217,169,79,.2); border-radius: 50%; animation: spin 70s linear infinite; pointer-events: none; }
+.gawi-hero__bubble { position: absolute; top: 4%; right: -2%; z-index: 3; background: #fbf2df; color: #3a271e; padding: 11px 14px; border-radius: 12px 12px 12px 3px; font-size: .66rem; font-weight: 600; line-height: 1.45; max-width: 175px; box-shadow: 0 14px 28px -16px rgba(0,0,0,.5); transform: rotate(2deg); animation: bubbleFloat 6s ease-in-out infinite; pointer-events: none; }
+.gawi-hero__bubble::after { content: ''; position: absolute; left: 10px; bottom: -7px; border: 7px solid transparent; border-top-color: #fbf2df; border-left: 0; }
+.gawi-hero__bubble small { display: block; font-size: .5rem; letter-spacing: .12em; text-transform: uppercase; color: #97723c; margin-top: 4px; font-weight: 700; }
 @media (max-width: 900px) { .gawi-hero__grid { grid-template-columns: 1fr; } .gawi-hero__mascot { order: 2; max-width: 320px; margin-inline: auto; } .gawi-hero__bubble { display: none; } }
 
 .gawi-section { background: var(--bg); }
@@ -158,14 +159,13 @@ html[data-theme='dark'] .memory-face--front { color: var(--gold-2); }
 
 /* dress-up */
 .dressup-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 44px); align-items: center; max-width: 900px; margin: 0 auto; }
-.dressup-stage { position: relative; border-radius: var(--radius); background: radial-gradient(circle at 50% 40%, #204437, #13281f); min-height: 380px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+.dressup-stage { position: relative; border-radius: var(--radius); background: radial-gradient(circle at 50% 42%, #204437, #13281f); min-height: 380px; padding: 20px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
 .dressup-stage { grid-column: 1 / -1; }
-.dressup-stage .sai-host { width: min(300px, 76%); display: flex; justify-content: center; }
-.dressup-stage .sai-svg { width: min(300px, 76%); }
+.dressup-stage .sai-host { width: min(300px, 76%); display: flex; justify-content: center; position: relative; z-index: 2; }
 .dressup-controls { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px; }
-.dressup-stage::before { content: ''; position: absolute; inset: 8%; border: 1px solid rgba(217,169,79,.2); border-radius: 50%; }
-.dressup-stage::after { content: ''; position: absolute; inset: 0; background-image: var(--tapis-light); background-size: 64px; opacity: .05; }
-.dressup-stage .sai-svg { width: min(300px, 80%); position: relative; z-index: 2; }
+.dressup-stage::before { content: ''; position: absolute; inset: 0; margin: auto; width: min(340px, 78%); aspect-ratio: 1; border: 1px solid rgba(217,169,79,.24); border-radius: 50%; background: radial-gradient(circle, rgba(217,169,79,.1), transparent 68%); pointer-events: none; }
+.dressup-stage::after { content: ''; position: absolute; inset: 0; background-image: var(--tapis-light); background-size: 64px; opacity: .05; pointer-events: none; }
+.dressup-stage .sai-svg { width: 100%; height: auto; position: relative; z-index: 2; animation: mascotFloat 7s ease-in-out infinite; }
 .dressup-mission { text-align: center; margin-bottom: 16px; }
 .dressup-mission span { font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
 .dressup-mission h3 { font-size: 1.4rem; margin-top: 5px; }

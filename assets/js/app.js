@@ -1117,7 +1117,9 @@
     });
     $$('[data-mascot]').forEach((el) => {
       if (el.dataset.artDone) return;
-      el.innerHTML = window.RJ_ART.mascot({ bare: el.dataset.mascot === 'bare', label: el.dataset.mascotLabel || '' });
+      const oldSvg = el.querySelector('.sai-svg');
+      if (oldSvg) oldSvg.remove();
+      el.insertAdjacentHTML('afterbegin', window.RJ_ART.mascot({ bare: el.dataset.mascot === 'bare', label: el.dataset.mascotLabel || '' }));
       el.dataset.artDone = '1';
     });
     $$('[data-motif-panel]').forEach((el) => {
