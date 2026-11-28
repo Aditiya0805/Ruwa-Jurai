@@ -182,6 +182,8 @@ html[data-theme='dark'] .dressup-toggle__icon { color: var(--gold-2); }
 .dressup-toggle[aria-pressed='true'] .dressup-toggle__state { color: var(--maroon); }
 html[data-theme='dark'] .dressup-toggle[aria-pressed='true'] .dressup-toggle__state { color: var(--gold-2); }
 .sai-svg .is-hidden { opacity: .12; filter: grayscale(1); transition: opacity .4s; }
+.games-teaser__mascot .sai-svg .is-hidden,
+.gawi-hero__mascot .sai-svg .is-hidden { display: none; }
 @media (max-width: 760px) { .dressup-layout { grid-template-columns: 1fr; } .dressup-stage { min-height: 300px; } .dressup-stage .sai-svg { width: 210px; } }
 
 /* aksara quiz */

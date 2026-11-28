@@ -91,24 +91,16 @@
         updateBubble(phrase, 'Fakta Sai');
         RJ.toast(phrase, { title: 'Kata Sai', icon: 'spark', duration: 5200 });
         RJ.sound.tap();
-        const trunk = mascot.querySelector('.sai-trunk');
-        const ears = $$('.sai-ear', mascot);
+        const bob = mascot.querySelector('.sai-bob');
         if (!RJ.preferredReduced()) {
-          if (trunk) {
-            trunk.animate([
-              { transform: 'rotate(0deg)' },
-              { transform: 'rotate(-6deg) scale(1.03)' },
-              { transform: 'rotate(4deg)' },
-              { transform: 'rotate(0deg)' }
-            ], { duration: 750, easing: 'ease-in-out', transformOrigin: '350px 420px' });
+          if (bob) {
+            bob.animate([
+              { transform: 'translateY(0) scale(1)' },
+              { transform: 'translateY(-24px) scale(1.06)' },
+              { transform: 'translateY(4px) scale(0.98)' },
+              { transform: 'translateY(0) scale(1)' }
+            ], { duration: 620, easing: 'cubic-bezier(.34,1.56,.64,1)' });
           }
-          ears.forEach((ear, i) => {
-            ear.animate([
-              { transform: 'rotate(0deg)' },
-              { transform: i === 0 ? 'rotate(-8deg)' : 'rotate(8deg)' },
-              { transform: 'rotate(0deg)' }
-            ], { duration: 600, easing: 'ease-out', transformOrigin: i === 0 ? '260px 354px' : '440px 354px' });
-          });
           if (RJ.burstSparks) RJ.burstSparks(mascot);
         }
       });
@@ -121,11 +113,11 @@
           if (arm && !RJ.preferredReduced()) {
             arm.animate([
               { transform: 'rotate(0deg)' },
-              { transform: 'rotate(-18deg)' },
-              { transform: 'rotate(9deg)' },
-              { transform: 'rotate(-12deg)' },
+              { transform: 'rotate(-20deg)' },
+              { transform: 'rotate(12deg)' },
+              { transform: 'rotate(-14deg)' },
               { transform: 'rotate(0deg)' }
-            ], { duration: 920, easing: 'ease-in-out', transformOrigin: '240px 505px' });
+            ], { duration: 920, easing: 'ease-in-out', transformOrigin: '660px 480px' });
           }
           updateBubble('Tabik pun! Senang sekali kamu mampir hari ini.', 'Sai melambai');
           RJ.toast('Tabik pun! Senang kamu mampir.', { title: 'Sai melambai', icon: 'hands', duration: 2600 });

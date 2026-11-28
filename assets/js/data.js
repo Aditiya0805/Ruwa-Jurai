@@ -1479,7 +1479,7 @@
   const mascotAttributes = [
     { id: 'gajah', no: '01', title: 'Gajah Sumatra', short: 'Sai', text: 'Fauna identitas Lampung yang dekat dengan Way Kambas. Sai adalah nama kerja maskot: kecil, ingin tahu, dan senang mendengar cerita.', color: '#8fa6a0' },
     { id: 'siger', no: '02', title: 'Siger di kepala', short: 'Kehormatan', text: 'Siger mengingatkan bahwa kehormatan bukan untuk dipamerkan, melainkan untuk dijaga melalui perilaku. Di kepala Sai, ia menjadi mahkota kecil yang tiap hari dipakai belajar.', color: '#d9a94f' },
-    { id: 'tapis', no: '03', title: 'Tapis di badan', short: 'Doa & identitas', text: 'Setiap motif tapis membawa doa dan cerita. Sai memakai tapis sebagai syal—cara kecil membawa warisan ke mana pun ia pergi.', color: '#8a2b3d' },
+    { id: 'tapis', no: '03', title: 'Tapis di badan', short: 'Doa & identitas', text: 'Setiap motif tapis membawa doa dan cerita. Sai memakai tapis sebagai sarong bercorak perahu jung dan sulam emas—cara kecil membawa warisan ke mana pun ia pergi.', color: '#8a2b3d' },
     { id: 'tangan', no: '04', title: 'Tangan terbuka', short: 'Nemui-nyimah', text: 'Tangan terbuka adalah bahasa keramahan: silakan masuk, silakan bertanya, silakan berbeda pendapat. Sai percaya rumah yang baik selalu punya tempat untuk tamu.', color: '#d9a94f' },
     { id: 'lengkap', no: '05', title: 'Sai, pemandu cerita', short: 'Sai Bumi Ruwa Jurai', text: 'Semua atribut bertemu: gajah, siger, tapis, dan tangan terbuka. Sai menemani kita menjelajah 15 kabupaten/kota—tanpa lupa bertanya kepada pemilik cerita.', color: '#f5efe2' }
   ];

@@ -198,9 +198,9 @@ html[data-theme='dark'] .page-hero h1 em { color: var(--gold-2); }
 .home-hero__stat b { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; line-height: 1; color: var(--gold-2); }
 .home-hero__stat span { display: block; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(245,239,226,.5); margin-top: 7px; }
 .home-hero__mascot { position: relative; height: 100%; min-height: 430px; align-self: stretch; display: flex; align-items: center; justify-content: center; }
-.mascot-stage { position: relative; width: min(440px, 38vw); display: flex; align-items: center; justify-content: center; }
+.mascot-stage { position: relative; width: min(460px, 40vw); padding: 24px 20px 54px; display: flex; align-items: center; justify-content: center; }
 .mascot-stage__halo {
-  position: absolute; inset: -6% -12%; border-radius: 50%;
+  position: absolute; inset: -2% -4% 8%; border-radius: 50%;
   border: 1px solid rgba(217,169,79,.28);
   background: radial-gradient(circle, rgba(217,169,79,.15), transparent 66%);
 }
@@ -211,25 +211,25 @@ html[data-theme='dark'] .page-hero h1 em { color: var(--gold-2); }
 .mascot-stage__halo::after { inset: 22%; border-style: solid; opacity: .6; }
 .mascot-stage .sai-svg { position: relative; z-index: 2; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); animation: mascotFloat 7s ease-in-out infinite; }
 @keyframes mascotFloat { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-14px) rotate(.5deg); } }
-.sai-eyes { transform-origin: 350px 334px; animation: saiBlink 5.4s ease-in-out infinite; }
+.sai-eyes { transform-origin: 350px 336px; animation: saiBlink 5.4s ease-in-out infinite; }
 @keyframes saiBlink { 0%,46%,50%,100% { transform: scaleY(1); } 48% { transform: scaleY(.08); } }
-.sai-ear--left { transform-origin: 255px 354px; animation: earWiggleL 6.4s ease-in-out infinite; }
-.sai-ear--right { transform-origin: 445px 354px; animation: earWiggleR 6.4s ease-in-out infinite; }
+.sai-ear--left { transform-origin: 256px 356px; animation: earWiggleL 6.4s ease-in-out infinite; }
+.sai-ear--right { transform-origin: 444px 356px; animation: earWiggleR 6.4s ease-in-out infinite; }
 @keyframes earWiggleL { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-3.2deg); } }
 @keyframes earWiggleR { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(3.2deg); } }
-.sai-tail { transform-origin: 493px 610px; animation: tailWag 3.4s ease-in-out infinite; }
+.sai-tail { transform-origin: 492px 604px; animation: tailWag 3.4s ease-in-out infinite; }
 @keyframes tailWag { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(4deg); } }
 .speech-bubble.is-pop { animation: bubblePop .45s var(--ease), bubbleFloat 6s .45s ease-in-out infinite; }
 @keyframes bubblePop { 0% { transform: scale(.86) rotate(2deg); opacity: .5; } 60% { transform: scale(1.06) rotate(1deg); opacity: 1; } 100% { transform: scale(1) rotate(2deg); } }
 .mascot-stage__caption {
-  position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
   z-index: 4; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
   color: rgba(245,239,226,.55); white-space: nowrap;
   padding: 7px 14px; border: 1px solid rgba(245,239,226,.16); border-radius: 999px;
-  background: rgba(10,26,20,.55); backdrop-filter: blur(8px);
+  background: rgba(10,26,20,.65); backdrop-filter: blur(8px);
 }
 .speech-bubble {
-  position: absolute; top: 10%; right: -8%; z-index: 5;
+  position: absolute; top: 2%; right: -8%; z-index: 5;
   max-width: 190px; padding: 12px 15px;
   background: #fbf2df; color: #3a271e;
   font-size: .72rem; line-height: 1.45; font-weight: 600;
@@ -241,7 +241,7 @@ html[data-theme='dark'] .page-hero h1 em { color: var(--gold-2); }
 .speech-bubble::after { content: ''; position: absolute; left: 12px; bottom: -8px; border: 8px solid transparent; border-top-color: #fbf2df; border-left: 0; }
 .speech-bubble small { display: block; font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: #97723c; margin-top: 4px; font-weight: 700; }
 @keyframes bubbleFloat { 0%,100% { transform: rotate(2deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-8px); } }
-.mascot-actions { position: absolute; left: 0; bottom: 15%; z-index: 5; display: flex; flex-direction: column; gap: 7px; }
+.mascot-actions { position: absolute; left: -34px; bottom: 72px; z-index: 5; display: flex; flex-direction: column; gap: 7px; }
 .mascot-actions button {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 12px; border-radius: 999px;

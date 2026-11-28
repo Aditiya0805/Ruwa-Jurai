@@ -20,211 +20,44 @@
   </svg>`;
 
   /* ---------------------------------------------------------
-     SAI — mascot
+     SAI — mascot (Clean, animated, layered mascot based on official asset)
      --------------------------------------------------------- */
   function mascot(opts = {}) {
     const p = uid('sai');
     const bare = !!opts.bare;
     const cls = ['sai-svg', opts.className || ''].filter(Boolean).join(' ');
     const hidden = (name) => (bare && name ? ' is-hidden' : '');
+
     return `
-    <svg class="${cls}" viewBox="0 0 700 840" role="${opts.decorative ? 'presentation' : 'img'}" ${opts.decorative ? 'aria-hidden="true"' : `aria-label="${opts.label || 'Sai, gajah Sumatra muda dengan siger dan kain tapis'}"`} xmlns="http://www.w3.org/2000/svg">
+    <svg class="${cls}" viewBox="0 0 1024 1024" role="${opts.decorative ? 'presentation' : 'img'}" ${opts.decorative ? 'aria-hidden="true"' : `aria-label="${opts.label || 'Sai, gajah Sumatra muda dengan siger dan kain tapis'}"`} xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs>
-        <linearGradient id="${p}skin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#c3cbc5"/>
-          <stop offset=".45" stop-color="#9ca7a1"/>
-          <stop offset="1" stop-color="#727e79"/>
-        </linearGradient>
-        <linearGradient id="${p}skinDark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#8d9993"/>
-          <stop offset="1" stop-color="#626f6a"/>
-        </linearGradient>
-        <radialGradient id="${p}ear" cx="45%" cy="40%" r="70%">
-          <stop offset="0" stop-color="#e5b0a8"/>
-          <stop offset=".7" stop-color="#cb8984"/>
-          <stop offset="1" stop-color="#b06b6b"/>
-        </radialGradient>
-        <linearGradient id="${p}gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#f7dda0"/>
-          <stop offset=".35" stop-color="#e5b45d"/>
-          <stop offset=".7" stop-color="#c58d35"/>
-          <stop offset="1" stop-color="#9a6723"/>
-        </linearGradient>
-        <linearGradient id="${p}ivory" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff7e4"/>
-          <stop offset="1" stop-color="#dfcba4"/>
-        </linearGradient>
-        <pattern id="${p}weave" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="38" height="38" fill="#742133"/>
-          <path d="M0 19H38M19 0V38" stroke="#d9a94f" stroke-width="1.1" opacity=".85"/>
-          <path d="M19 3 34 19 19 35 4 19Z" fill="none" stroke="#e9c77a" stroke-width="1" opacity=".8"/>
-          <circle cx="19" cy="19" r="1.9" fill="#e9c77a"/>
-        </pattern>
-        <pattern id="${p}cloth" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="26" height="26" fill="#e9ddc5"/>
-          <path d="M0 13H26M13 0V26" stroke="#b9a581" stroke-width=".8" opacity=".55"/>
-        </pattern>
-        <filter id="${p}soft" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#08110d" flood-opacity=".28"/>
+        <filter id="${p}shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#081611" flood-opacity="0.35"/>
+        </filter>
+        <filter id="${p}partglow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#d9a94f" flood-opacity="0.9"/>
         </filter>
       </defs>
 
-      <g class="sai-bob" filter="url(#${p}soft)">
-        <!-- tail -->
-        <g class="sai-tail">
-          <path d="M493 610c64 2 76 70 39 100" fill="none" stroke="#73807b" stroke-width="16" stroke-linecap="round"/>
-          <path d="M536 704c-20 10-31 24-35 43 18-3 31-10 40-23 8-11 3-19-5-20Z" fill="#5d6a65"/>
+      <g class="sai-bob" filter="url(#${p}shadow)">
+        <!-- Base Elephant Body, Head, Ears, Trunk, Legs -->
+        <g class="sai-body sai-head">
+          <image href="assets/img/sai-bare.webp" xlink:href="assets/img/sai-bare.webp" width="1024" height="1024" preserveAspectRatio="xMidYMid meet"/>
         </g>
 
-        <!-- legs -->
-        <g class="sai-legs">
-          <rect x="245" y="668" width="85" height="122" rx="39" fill="#7e8a85" stroke="#3d4945" stroke-width="3"/>
-          <rect x="373" y="668" width="85" height="122" rx="39" fill="#7e8a85" stroke="#3d4945" stroke-width="3"/>
-          <ellipse cx="289" cy="778" rx="57" ry="27" fill="#8b9791" stroke="#3d4945" stroke-width="3"/>
-          <ellipse cx="417" cy="778" rx="57" ry="27" fill="#8b9791" stroke="#3d4945" stroke-width="3"/>
-          <g fill="#d8cbb2" opacity=".9">
-            <ellipse cx="270" cy="772" rx="7" ry="5"/><ellipse cx="288" cy="778" rx="7" ry="5"/><ellipse cx="306" cy="773" rx="7" ry="5"/>
-            <ellipse cx="398" cy="773" rx="7" ry="5"/><ellipse cx="416" cy="778" rx="7" ry="5"/><ellipse cx="434" cy="772" rx="7" ry="5"/>
-          </g>
-          <g class="acc-bracelet${hidden('bracelet')}" fill="none" stroke="#e5b45d" stroke-width="7">
-            <path d="M252 736q36 18 72 0"/><path d="M380 736q36 18 72 0"/>
-          </g>
+        <!-- Waving Left Hand / Arm -->
+        <g class="sai-arm sai-arm--left sai-hand${hidden('tangan')}">
+          <image href="assets/img/sai-arm.webp" xlink:href="assets/img/sai-arm.webp" width="1024" height="1024" preserveAspectRatio="xMidYMid meet"/>
         </g>
 
-        <!-- body -->
-        <ellipse cx="350" cy="574" rx="174" ry="188" fill="url(#${p}skin)" stroke="#3d4945" stroke-width="3"/>
-        <ellipse cx="350" cy="620" rx="125" ry="128" fill="#d8cbb2" opacity=".13"/>
-
-        <!-- arms (behind head) -->
-        <g class="sai-arm sai-arm--right">
-          <path d="M459 515c48 6 77 25 88 50" fill="none" stroke="#85918b" stroke-width="48" stroke-linecap="round"/>
-          <path d="M459 515c48 6 77 25 88 50" fill="none" stroke="url(#${p}skin)" stroke-width="42" stroke-linecap="round"/>
-          <g class="acc-bracelet${hidden('bracelet')}">
-            <path d="M512 550c10 8 22 13 36 15" fill="none" stroke="#e5b45d" stroke-width="7" stroke-linecap="round"/>
-            <path d="M514 543c10 8 22 13 36 15" fill="none" stroke="#f7dda0" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="552" cy="576" rx="29" ry="32" fill="#9aa59f" stroke="#3d4945" stroke-width="3"/>
-          <path d="M541 557c9-8 20-8 28-1" fill="none" stroke="#3d4945" stroke-width="3" stroke-linecap="round"/>
-          <g class="acc-branch${hidden('branch')}">
-            <path d="M560 568c18-28 35-54 57-85" fill="none" stroke="#3f644f" stroke-width="6" stroke-linecap="round"/>
-            <g fill="#4e745d">
-              <ellipse cx="585" cy="503" rx="22" ry="10" transform="rotate(-28 585 503)"/>
-              <ellipse cx="604" cy="477" rx="20" ry="9" transform="rotate(20 604 477)"/>
-              <ellipse cx="557" cy="520" rx="18" ry="8" transform="rotate(-20 557 520)"/>
-            </g>
-            <g fill="#b8433e">
-              <circle cx="604" cy="514" r="7"/><circle cx="620" cy="530" r="6"/><circle cx="580" cy="546" r="6"/>
-            </g>
-            <path d="M566 570c8 4 17 3 24-2" fill="none" stroke="#3d4945" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g>
-
-        <g class="sai-arm sai-arm--left">
-          <path d="M241 505c-36 2-59-15-75-46" fill="none" stroke="#85918b" stroke-width="50" stroke-linecap="round"/>
-          <path d="M241 505c-36 2-59-15-75-46" fill="none" stroke="url(#${p}skin)" stroke-width="44" stroke-linecap="round"/>
-          <g class="acc-bracelet${hidden('bracelet')}">
-            <path d="M187 489c-5-10-8-21-8-33" fill="none" stroke="#e5b45d" stroke-width="7" stroke-linecap="round"/>
-            <path d="M180 489c-5-10-8-21-8-33" fill="none" stroke="#f7dda0" stroke-width="2" stroke-linecap="round"/>
-          </g>
-          <g class="sai-hand">
-            <ellipse cx="160" cy="435" rx="31" ry="35" fill="#9aa59f" stroke="#3d4945" stroke-width="3" transform="rotate(-12 160 435)"/>
-            <path d="M143 412c-3-14 3-24 10-26 8-2 13 7 13 18" fill="#9aa59f" stroke="#3d4945" stroke-width="3" stroke-linecap="round"/>
-            <path d="M158 407c1-14 8-23 15-23 8 0 11 9 9 21" fill="#9aa59f" stroke="#3d4945" stroke-width="3" stroke-linecap="round"/>
-            <path d="M174 410c4-12 11-19 17-17 7 2 8 11 3 21" fill="#9aa59f" stroke="#3d4945" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g>
-
-        <!-- undercloth + tapis -->
-        <path d="M218 614q132-31 264 0l-17 82q-115 27-230 0Z" fill="url(#${p}cloth)" stroke="#3d4945" stroke-width="3"/>
+        <!-- Kain Tapis Sarong -->
         <g class="acc-tapis${hidden('tapis')}">
-          <path d="M212 606q138-34 276 0l-14 24q-124 28-248 0Z" fill="#e5b45d" stroke="#4c1822" stroke-width="3"/>
-          <path d="M210 622q140-33 280 0l-20 112q-120 30-240 0Z" fill="url(#${p}weave)" stroke="#4c1822" stroke-width="3"/>
-          <path d="M224 704q126 25 252 0" fill="none" stroke="#e5b45d" stroke-width="4" opacity=".85"/>
-          <g stroke="#e5b45d" stroke-width="2" opacity=".9">
-            <path d="M232 720v18M252 724v18M272 727v18M292 729v18M312 730v18M332 731v18M352 732v18M372 731v18M392 730v18M412 728v18M432 726v18M452 723v18M472 720v18"/>
-          </g>
-          <!-- small ship motif -->
-          <g fill="none" stroke="#f1d493" stroke-width="2.2" opacity=".95">
-            <path d="M316 664h78l-15 27h-51Z"/>
-            <path d="M352 643v50M352 646l30 19h-30M352 651l-23 14h23"/>
-            <path d="M300 700q50 18 100 0"/>
-          </g>
+          <image href="assets/img/sai-tapis.webp" xlink:href="assets/img/sai-tapis.webp" width="1024" height="1024" preserveAspectRatio="xMidYMid meet"/>
         </g>
 
-        <!-- head & ears -->
-        <g class="sai-head">
-          <g class="sai-ear sai-ear--left">
-            <ellipse cx="210" cy="354" rx="98" ry="137" fill="url(#${p}skinDark)" stroke="#3d4945" stroke-width="3" transform="rotate(-9 210 354)"/>
-            <ellipse cx="217" cy="358" rx="62" ry="98" fill="url(#${p}ear)" stroke="#8f5a59" stroke-width="2" transform="rotate(-9 217 358)"/>
-            <path d="M190 300c-8 26-6 57 7 85" fill="none" stroke="#e7bab1" stroke-width="3" opacity=".5" stroke-linecap="round"/>
-          </g>
-          <g class="sai-ear sai-ear--right">
-            <ellipse cx="490" cy="354" rx="98" ry="137" fill="url(#${p}skinDark)" stroke="#3d4945" stroke-width="3" transform="rotate(9 490 354)"/>
-            <ellipse cx="483" cy="358" rx="62" ry="98" fill="url(#${p}ear)" stroke="#8f5a59" stroke-width="2" transform="rotate(9 483 358)"/>
-            <path d="M510 300c8 26 6 57-7 85" fill="none" stroke="#e7bab1" stroke-width="3" opacity=".5" stroke-linecap="round"/>
-          </g>
-
-          <path d="M350 168c104 0 171 68 171 177 0 113-70 172-171 172s-171-59-171-172c0-109 67-177 171-177Z" fill="url(#${p}skin)" stroke="#3d4945" stroke-width="3"/>
-          <path d="M243 451c23 31 60 50 107 50s84-19 107-50c-8 49-47 78-107 78s-99-29-107-78Z" fill="#7d8983" opacity=".35"/>
-
-          <!-- eyes -->
-          <g class="sai-eyes">
-            <ellipse cx="305" cy="334" rx="25" ry="31" fill="#fffaf0" stroke="#3d4945" stroke-width="2.5"/>
-            <ellipse cx="395" cy="334" rx="25" ry="31" fill="#fffaf0" stroke="#3d4945" stroke-width="2.5"/>
-            <g class="sai-pupils">
-              <ellipse cx="309" cy="338" rx="13" ry="17" fill="#27302c"/>
-              <ellipse cx="399" cy="338" rx="13" ry="17" fill="#27302c"/>
-              <circle cx="304" cy="330" r="4.5" fill="#fff"/>
-              <circle cx="394" cy="330" r="4.5" fill="#fff"/>
-              <circle cx="315" cy="345" r="2" fill="#fff" opacity=".7"/>
-              <circle cx="405" cy="345" r="2" fill="#fff" opacity=".7"/>
-            </g>
-            <path d="M280 300q24-13 47-1" fill="none" stroke="#4b5651" stroke-width="4" stroke-linecap="round"/>
-            <path d="M373 299q24-12 47 1" fill="none" stroke="#4b5651" stroke-width="4" stroke-linecap="round"/>
-          </g>
-          <ellipse cx="273" cy="405" rx="20" ry="10" fill="#d88d87" opacity=".33"/>
-          <ellipse cx="427" cy="405" rx="20" ry="10" fill="#d88d87" opacity=".33"/>
-          <circle cx="252" cy="390" r="3" fill="#7f8b85" opacity=".7"/>
-          <circle cx="448" cy="390" r="3" fill="#7f8b85" opacity=".7"/>
-
-          <!-- trunk -->
-          <g class="sai-trunk">
-            <path d="M350 410c-4 62-13 108-38 151-16 27-45 36-60 17-14-17-3-38 15-39" fill="none" stroke="#5f6c67" stroke-width="58" stroke-linecap="round"/>
-            <path d="M350 410c-4 62-13 108-38 151-16 27-45 36-60 17-14-17-3-38 15-39" fill="none" stroke="url(#${p}skin)" stroke-width="50" stroke-linecap="round"/>
-            <path d="M344 430c-4 54-13 97-35 136" fill="none" stroke="#d7e0da" stroke-width="11" stroke-linecap="round" opacity=".2"/>
-            <g fill="none" stroke="#68756f" stroke-width="2.5" opacity=".65" stroke-linecap="round">
-              <path d="M318 470q12 6 22 1"/>
-              <path d="M311 500q13 7 24 1"/>
-              <path d="M301 530q14 7 25 1"/>
-              <path d="M288 559q14 6 25 0"/>
-            </g>
-          </g>
-
-          <!-- tusks & mouth -->
-          <path d="M302 460c3 25 12 39 24 48" fill="none" stroke="url(#${p}ivory)" stroke-width="11" stroke-linecap="round"/>
-          <path d="M398 460c-3 25-12 39-24 48" fill="none" stroke="url(#${p}ivory)" stroke-width="11" stroke-linecap="round"/>
-          <path d="M334 485q17 12 34 1" fill="none" stroke="#39443f" stroke-width="3.5" stroke-linecap="round"/>
-
-          <!-- siger -->
-          <g class="acc-siger${hidden('siger')}">
-            <path d="M244 251q106-27 212 0l-10 35q-96-23-192 0Z" fill="url(#${p}gold)" stroke="#6b4415" stroke-width="3"/>
-            <path d="M259 249 286 174l28 67 36-97 36 97 28-67 27 75Z" fill="url(#${p}gold)" stroke="#6b4415" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M286 174l9 62M350 144v82M414 174l-9 62" fill="none" stroke="#fff0c4" stroke-width="3" opacity=".55"/>
-            <g fill="#b23a48" stroke="#6b4415" stroke-width="2">
-              <circle cx="350" cy="216" r="9"/><circle cx="296" cy="235" r="5.5"/><circle cx="404" cy="235" r="5.5"/>
-            </g>
-            <g fill="#f7dda0">
-              <circle cx="270" cy="258" r="3"/><circle cx="294" cy="254" r="3"/><circle cx="318" cy="251" r="3"/><circle cx="342" cy="249" r="3"/><circle cx="366" cy="249" r="3"/><circle cx="390" cy="252" r="3"/><circle cx="414" cy="255" r="3"/><circle cx="436" cy="259" r="3"/>
-            </g>
-            <path d="M244 286c-18 14-22 34-15 54" fill="none" stroke="#d9a94f" stroke-width="3"/>
-            <path d="M249 337l-9 18-11-16 8-16Z" fill="#b23a48" stroke="#6b4415" stroke-width="2"/>
-            <path d="M456 286c18 14 22 34 15 54" fill="none" stroke="#d9a94f" stroke-width="3"/>
-            <path d="M451 337l9 18 11-16-8-16Z" fill="#b23a48" stroke="#6b4415" stroke-width="2"/>
-            <path d="M262 270q88-18 176 0" fill="none" stroke="#fff0c4" stroke-width="2" opacity=".8"/>
-          </g>
-
-          <circle cx="210" cy="438" r="5" fill="#e5b45d" opacity=".9"/>
-          <circle cx="490" cy="438" r="5" fill="#e5b45d" opacity=".9"/>
+        <!-- Siger Crown -->
+        <g class="acc-siger${hidden('siger')}">
+          <image href="assets/img/sai-siger.webp" xlink:href="assets/img/sai-siger.webp" width="1024" height="1024" preserveAspectRatio="xMidYMid meet"/>
         </g>
       </g>
     </svg>`;
