@@ -1506,11 +1506,23 @@
   ];
 
   const entryExt = {
+    saibatin: 'webp',
+    pepadun: 'webp',
+    'piil-pesenggiri': 'webp',
+    begawi: 'webp',
+    sekura: 'webp',
+    nyambai: 'webp',
+    cangget: 'webp',
+    sebambangan: 'webp',
+    'ngakuk-majau': 'webp',
     tapis: 'webp',
     siger: 'webp',
-    sekura: 'webp',
     'sigeh-pengunten': 'webp',
-    pepadun: 'webp'
+    bedana: 'webp',
+    melinting: 'webp',
+    'gamolan-talo-balak': 'webp',
+    'sastra-lisan': 'webp',
+    'dialek-a-o': 'webp'
   };
   entries.forEach((e) => {
     if (!e.image) e.image = `assets/img/entries/${e.id}.${entryExt[e.id] || 'svg'}`;
@@ -1525,9 +1537,9 @@
     sekura: 'assets/img/entries/sekura.webp',
     'panen-kopi': 'assets/img/dishes/kopi-robusta.webp',
     durian: 'assets/img/dishes/lempok-durian.webp',
-    begawi: 'assets/img/entries/begawi.svg',
-    nyambai: 'assets/img/entries/nyambai.svg',
-    bedana: 'assets/img/entries/bedana.svg',
+    begawi: 'assets/img/entries/begawi.webp',
+    nyambai: 'assets/img/entries/nyambai.webp',
+    bedana: 'assets/img/entries/bedana.webp',
     museum: 'assets/img/entries/museum-lampung.svg'
   };
   agenda.forEach((a) => {

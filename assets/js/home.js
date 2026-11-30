@@ -296,7 +296,7 @@
     const wrap = $('#home-games');
     if (!wrap) return;
     const games = [
-      { icon: 'spark', title: 'Kuis Piil Pesenggiri', desc: 'Uji pemahaman falsafah', href: 'gawi.html?game=kuis', img: 'assets/img/entries/piil-pesenggiri.svg' },
+      { icon: 'spark', title: 'Kuis Piil Pesenggiri', desc: 'Uji pemahaman falsafah', href: 'gawi.html?game=kuis', img: 'assets/img/entries/piil-pesenggiri.webp' },
       { icon: 'loom', title: 'Cocokkan Tapis', desc: 'Latih ingatan motif', href: 'gawi.html?game=tapis', img: 'assets/img/entries/tapis.webp' },
       { icon: 'crown', title: 'Pasang Siger', desc: 'Rangkai atribut Sai', href: 'gawi.html?game=siger', wide: false, img: 'assets/img/entries/siger.webp' },
       { icon: 'glyph', title: 'Tebak Aksara', desc: 'Kenali had Lampung', href: 'gawi.html?game=aksara', wide: false, img: 'assets/img/entries/aksara-lampung.svg' },

@@ -19,7 +19,7 @@
   };
 
   const GAMES = {
-    kuis: { id: 'kuis', title: 'Kuis Piil Pesenggiri', short: 'Falsafah adat', desc: 'Uji pemahaman empat unsur adat: Juluk-adok, Nemui-nyimah, Nengah-nyappur, Sakai-sambayan.', accent: 'var(--maroon)', tag: 'Falsafah', min: 1, max: 10, image: 'assets/img/entries/piil-pesenggiri.svg', badge: 'kuis-piil' },
+    kuis: { id: 'kuis', title: 'Kuis Piil Pesenggiri', short: 'Falsafah adat', desc: 'Uji pemahaman empat unsur adat: Juluk-adok, Nemui-nyimah, Nengah-nyappur, Sakai-sambayan.', accent: 'var(--maroon)', tag: 'Falsafah', min: 1, max: 10, image: 'assets/img/entries/piil-pesenggiri.webp', badge: 'kuis-piil' },
     tapis: { id: 'tapis', title: 'Cocokkan Tapis', short: 'Ingatan motif', desc: 'Latih ingatan motif tapis: benang emas, pucuk rebung, dan doa yang ditenun.', accent: 'var(--maroon)', tag: 'Memori', min: 4, max: 4, image: 'assets/img/entries/tapis.webp', badge: 'memori-tapis' },
     siger: { id: 'siger', title: 'Pasang Siger', short: 'Busana adat', desc: 'Rangkai atribut Sai: siger di kepala, tapis di badan, dan tangan terbuka.', accent: 'var(--maroon)', tag: 'Busana', min: 3, max: 3, image: 'assets/img/entries/siger.webp', badge: 'siger-stylist' },
     aksara: { id: 'aksara', title: 'Tebak Aksara', short: 'Baca aksara', desc: 'Kenali dua puluh satu huruf dasar dan anak-anaknya dari aksara Lampung.', accent: 'var(--maroon)', tag: 'Aksara', min: 1, max: 5, image: 'assets/img/entries/aksara-lampung.svg', badge: 'aksara-cerdas' },
