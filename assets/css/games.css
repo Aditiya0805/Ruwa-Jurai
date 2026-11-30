@@ -6,7 +6,7 @@
 .gawi-hero::before { content: ''; position: absolute; inset: 0; background-image: var(--tapis-light); background-size: 84px; opacity: .05; }
 .gawi-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(24px, 5vw, 70px); align-items: center; }
 .gawi-hero .eyebrow { color: var(--gold-2); }
-.gawi-hero h1 { color: #fff8ea; margin-top: 16px; font-size: clamp(3.2rem, 6.6vw, 7rem); }
+.gawi-hero h1 { color: #fff8ea; margin-top: 16px; font-size: clamp(2.35rem, 6.8vw, 7rem); }
 .gawi-hero h1 em { color: var(--gold-2); font-weight: 400; }
 .gawi-hero__lead { margin-top: 22px; color: rgba(245,239,226,.65); max-width: 48ch; font-size: .94rem; line-height: 1.75; }
 .gawi-hero__stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
@@ -72,20 +72,24 @@ html[data-theme='dark'] .game-card__play { color: var(--gold-2); }
 .game-card__play .icon { width: .9em; height: .9em; transition: transform .25s; }
 .game-card:hover .game-card__play .icon { transform: translateX(4px); }
 @media (max-width: 960px) { .gawi-grid { grid-template-columns: 1fr 1fr; } .game-card--wide { grid-column: span 2; } }
-@media (max-width: 680px) { .gawi-grid { grid-template-columns: 1fr; } .game-card--wide { grid-column: span 1; } .gawi-hub-head { flex-direction: column; align-items: flex-start; } .xp-panel { width: 100%; } }
+@media (max-width: 680px) { .gawi-grid { grid-template-columns: 1fr; } .game-card--wide { grid-column: span 1; } .gawi-hub-head { flex-direction: column; align-items: flex-start; } .xp-panel { width: 100%; min-width: 0; } }
 
 /* ---------- stage ---------- */
 .gawi-stage { display: none; background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: clamp(40px, 5vw, 68px); }
 .gawi-stage.is-open { display: block; animation: stageIn .5s var(--ease); }
 @keyframes stageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .game-shell { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
-.game-topbar { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg-deep); }
+.game-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg-deep); }
 .game-back { display: inline-flex; align-items: center; gap: 7px; font-size: .65rem; font-weight: 700; color: var(--ink-soft); }
 .game-back .icon { width: 1em; height: 1em; }
 .game-back:hover { color: var(--maroon); }
 html[data-theme='dark'] .game-back:hover { color: var(--gold-2); }
 .game-topbar__title { font-family: var(--font-display); font-size: 1.15rem; }
 .game-topbar__meta { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: .62rem; color: var(--ink-faint); }
+@media (max-width: 560px) {
+  .game-topbar { padding: 12px 14px; }
+  .game-topbar__title { order: 3; flex: 1 0 100%; font-size: 1.08rem; }
+}
 .game-topbar__meta b { color: var(--ink); }
 .game-body { padding: clamp(18px, 3.4vw, 40px); }
 .game-intro { max-width: 620px; margin: 0 auto; text-align: center; padding: clamp(20px, 4vw, 46px) 0; }
@@ -184,7 +188,7 @@ html[data-theme='dark'] .dressup-toggle[aria-pressed='true'] .dressup-toggle__st
 .sai-svg .is-hidden { opacity: .12; filter: grayscale(1); transition: opacity .4s; }
 .games-teaser__mascot .sai-svg .is-hidden,
 .gawi-hero__mascot .sai-svg .is-hidden { display: none; }
-@media (max-width: 760px) { .dressup-layout { grid-template-columns: 1fr; } .dressup-stage { min-height: 300px; } .dressup-stage .sai-svg { width: 210px; } }
+@media (max-width: 760px) { .dressup-layout { grid-template-columns: 1fr; } .dressup-stage { min-height: 260px; } .dressup-stage .sai-host { width: min(240px, 78%); } .dressup-stage .sai-svg { width: 210px; } }
 
 /* aksara quiz */
 .aksara-game { max-width: 720px; margin: 0 auto; text-align: center; }
@@ -231,20 +235,21 @@ html[data-theme='dark'] .aksara-game__glyph svg { color: var(--gold-2); }
 .seruit-step.is-correct { border-color: #4c7d5f; background: color-mix(in srgb, #4c7d5f 8%, transparent); }
 .seruit-step.is-correct .seruit-step__no { background: #4c7d5f; color: #fff; border-color: #4c7d5f; }
 @media (max-width: 760px) { .seruit-board { grid-template-columns: 1fr; } .seruit-pool { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 500px) { .seruit-pool { grid-template-columns: repeat(2, 1fr); } }
 
 /* badges */
 .badge-section { background: var(--bg); }
 .badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.badge-card { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 18px; text-align: center; position: relative; transition: .3s; }
+.badge-card { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 18px 18px 22px; text-align: center; position: relative; transition: .3s; }
 .badge-card:hover { transform: translateY(-3px); }
 .badge-card__icon { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--maroon); border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)); }
 html[data-theme='dark'] .badge-card__icon { color: var(--gold-2); }
 .badge-card h4 { font-size: .9rem; }
 .badge-card p { font-size: .6rem; line-height: 1.5; color: var(--ink-faint); margin-top: 4px; }
 .badge-card__xp { position: absolute; top: 10px; right: 10px; font-size: .5rem; color: var(--ink-faint); letter-spacing: .04em; }
-.badge-card.is-locked { opacity: .48; }
+.badge-card.is-locked { opacity: .58; padding-bottom: 36px; }
 .badge-card.is-locked .badge-card__icon { background: transparent; color: var(--ink-faint); }
-.badge-card.is-locked::after { content: 'Terkunci'; position: absolute; inset: auto 10px 10px; font-size: .48rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+.badge-card.is-locked::after { content: 'Terkunci'; position: absolute; inset: auto 10px 12px; font-size: .5rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
 .badge-card.is-earned { border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); box-shadow: 0 8px 22px -18px rgba(185,134,53,.5); }
 @media (max-width: 900px) { .badge-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .badge-grid { grid-template-columns: 1fr; } }

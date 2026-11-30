@@ -2,7 +2,7 @@
    RUWA JURAI — Service worker (PWA shell)
    Precache core assets; runtime cache for navigation + fonts fallback.
    ========================================================= */
-const VERSION = 'ruwa-jurai-2026-5';
+const VERSION = 'ruwa-jurai-2026-6';
 const CORE = [
   './',
   './index.html',

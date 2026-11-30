@@ -85,7 +85,7 @@
   --radius: 24px;
   --radius-lg: 36px;
   --container: 1280px;
-  --gutter: clamp(20px, 4.2vw, 60px);
+  --gutter: clamp(16px, 4.2vw, 60px);
   --section-y: clamp(84px, 10vw, 148px);
   --header-h: 76px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -171,12 +171,13 @@ h1, h2, h3, h4, h5 {
   line-height: 0.98;
   letter-spacing: -0.025em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
-h1 { font-size: clamp(3.6rem, 7.5vw, 7.8rem); }
-h2 { font-size: clamp(2.5rem, 4.6vw, 4.6rem); }
-h3 { font-size: clamp(1.5rem, 2.2vw, 2.2rem); line-height: 1.06; }
-h4 { font-size: clamp(1.1rem, 1.4vw, 1.35rem); line-height: 1.2; }
-p { text-wrap: pretty; }
+h1 { font-size: clamp(2.4rem, 7.5vw, 7.8rem); }
+h2 { font-size: clamp(1.75rem, 4.6vw, 4.6rem); }
+h3 { font-size: clamp(1.4rem, 2.2vw, 2.2rem); line-height: 1.06; }
+h4 { font-size: clamp(1.08rem, 1.4vw, 1.35rem); line-height: 1.2; }
+p, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
 em { font-style: italic; }
 strong { font-weight: 700; }
 ::selection { background: var(--maroon); color: #fff8ea; }
@@ -214,7 +215,7 @@ html[data-theme='dark'] body::after { mix-blend-mode: soft-light; opacity: 0.055
   margin-inline: auto;
 }
 .container--wide { width: min(100% - var(--gutter) * 2, 1480px); margin-inline: auto; }
-.section { padding-block: var(--section-y); position: relative; }
+.section { padding-block: var(--section-y); position: relative; overflow-x: clip; }
 .section--tight { padding-block: clamp(56px, 6vw, 92px); }
 .section--flush { padding-block: 0; }
 .stack > * + * { margin-top: var(--stack, 1rem); }
@@ -296,7 +297,12 @@ html[data-theme='dark'] .pill-label { background: color-mix(in srgb, var(--gold)
   :root { --header-h: 66px; }
   .hide-mobile { display: none !important; }
   .show-mobile { display: initial; }
-  .section { padding-block: clamp(66px, 14vw, 100px); }
+  .section { padding-block: clamp(58px, 12vw, 96px); }
+  .aksara-inline { width: clamp(90px, 24vw, 150px); }
+}
+@media (max-width: 480px) {
+  .eyebrow { letter-spacing: 0.14em; }
+  .eyebrow::before { width: 14px; }
 }
 
 /* motion */
